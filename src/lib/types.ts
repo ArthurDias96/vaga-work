@@ -1,4 +1,4 @@
-export type Source = "gupy" | "remotive" | "greenhouse" | "lever";
+export type Source = "gupy" | "github" | "google" | "remotive" | "greenhouse" | "lever" | "manual";
 
 export type Level = "Estágio" | "Trainee" | "Júnior" | "Pleno" | "Sênior" | "Lead" | "—";
 
@@ -8,6 +8,8 @@ export interface Job {
   /** Chave estável: fonte + id da vaga na fonte. */
   key: string;
   source: Source;
+  /** Onde a vaga está publicada (Gupy, LinkedIn, Indeed, Front-end BR…). */
+  via: string;
   title: string;
   company: string;
   location: string;

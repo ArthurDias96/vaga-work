@@ -3,8 +3,6 @@ import { useState } from "react";
 import { safeHttps } from "@/lib/text";
 import type { AiPrep, ScoredJob, Status, TrackRecord } from "@/lib/types";
 
-const SOURCE_LABEL = { gupy: "Gupy", remotive: "Remotive", greenhouse: "Greenhouse", lever: "Lever" } as const;
-
 function ago(iso: string | null) {
   if (!iso) return "";
   const t = Date.parse(iso);
@@ -41,7 +39,7 @@ export function JobCard({ job, rec, aiEnabled, onStatus, onPrep, onCopy }: Props
       <div>
         <h3>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{job.title}</a> : job.title}</h3>
         <p className="meta">
-          {[job.company, job.location, job.contract, ago(job.publishedAt), SOURCE_LABEL[job.source]].filter(Boolean).join(" · ")}
+          {[job.company, job.location, job.contract, ago(job.publishedAt), job.via ? `via ${job.via}` : ""].filter(Boolean).join(" · ")}
         </p>
         <div className="tags">
           <span className="tag">{job.level === "—" ? "Nível não informado" : job.level}</span>

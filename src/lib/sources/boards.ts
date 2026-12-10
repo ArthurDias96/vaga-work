@@ -13,6 +13,7 @@ export async function fetchGreenhouse(token: string, name: string): Promise<Job[
     return {
       key: `greenhouse:${token}:${j.id}`,
       source: "greenhouse" as const,
+      via: name,
       title: j.title.trim(),
       company: name,
       location: loc || "Não informado",
@@ -37,6 +38,7 @@ export async function fetchLever(token: string, name: string): Promise<Job[]> {
     return {
       key: `lever:${token}:${j.id}`,
       source: "lever" as const,
+      via: name,
       title: j.text.trim(),
       company: name,
       location: loc || "Não informado",

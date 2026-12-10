@@ -22,6 +22,8 @@ export function Radar() {
   const [track, setTrack] = usePersistent<Record<string, TrackRecord>>("vw.track", {});
   const [groups, setGroups] = usePersistent<string[]>("vw.groups", QUERY_GROUPS.filter((g) => g.defaultOn).map((g) => g.id));
   const [intl, setIntl] = usePersistent<boolean>("vw.intl", false);
+  const [community, setCommunity] = usePersistent<boolean>("vw.community", true);
+  const [useGoogle, setUseGoogle] = usePersistent<boolean>("vw.google", true);
   const [profile, setProfile] = usePersistent<string>("vw.profile", DEFAULT_PROFILE);
   const [kit, setKit] = usePersistent<KitItem[]>("vw.kit", DEFAULT_KIT);
   const [appKey, setAppKey] = usePersistent<string>("vw.appkey", "");
@@ -37,6 +39,7 @@ export function Radar() {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const [aiEnabled, setAiEnabled] = useState(false);
+  const [googleEnabled, setGoogleEnabled] = useState(false);
   const [settings, setSettings] = useState(false);
   const [toast, setToast] = useState<{ msg: string; undo: boolean } | null>(null);
   const [undo, setUndo] = useState<Undo>(null);
@@ -44,7 +47,10 @@ export function Radar() {
   const headers = useMemo(() => (appKey ? { "x-app-key": appKey } : undefined), [appKey]);
 
   useEffect(() => {
-    fetch("/api/prep", { headers }).then((r) => r.json()).then((d) => setAiEnabled(Boolean(d.enabled))).catch(() => setAiEnabled(false));
+    fetch("/api/status", { headers })
+      .then((r) => r.json())
+      .then((d) => { setAiEnabled(Boolean(d.ai)); setGoogleEnabled(Boolean(d.google)); })
+      .catch(() => { setAiEnabled(false); setGoogleEnabled(false); });
   }, [headers]);
 
   useEffect(() => {
@@ -62,7 +68,12 @@ export function Radar() {
     if (!groups.length && !intl) { notify("Marque pelo menos um tipo de vaga."); return; }
     setLoading(true); setErrors([]);
     try {
-      const params = new URLSearchParams({ groups: groups.join(","), intl: intl ? "1" : "0" });
+      const params = new URLSearchParams({
+        groups: groups.join(","),
+        intl: intl ? "1" : "0",
+        community: community ? "1" : "0",
+        google: useGoogle ? "1" : "0",
+      });
       const res = await fetch(`/api/jobs?${params}`, { headers });
       const data = await res.json();
       if (!res.ok) { setErrors([data.error || `Erro ${res.status}`]); return; }
@@ -122,7 +133,7 @@ export function Radar() {
 
   const manual = (title: string, company: string, url: string) => {
     const job = scoreJob({
-      key: `manual:${Date.now()}`, source: "gupy", title, company: company || "Empresa não informada", location: "Registro manual",
+      key: `manual:${Date.now()}`, source: "manual", via: "Manual", title, company: company || "Empresa não informada", location: "Registro manual",
       workplace: "—", contract: "", publishedAt: null, url: safeHttps(url), description: "", international: false, query: "manual",
     });
     setStatus(job, "aplicada");
@@ -187,6 +198,17 @@ export function Radar() {
             <label className="chip">
               <input type="checkbox" checked={intl} onChange={(e) => setIntl(e.target.checked)} />
               Internacional remoto (inglês)
+            </label>
+          </div>
+          <div className="grp">
+            <span>Fontes (a Gupy sempre entra)</span>
+            <label className="chip">
+              <input type="checkbox" checked={community} onChange={(e) => setCommunity(e.target.checked)} />
+              Comunidades no GitHub (Front-end BR, React Brasil)
+            </label>
+            <label className="chip" title={googleEnabled ? "" : "Defina SERPAPI_KEY no servidor"}>
+              <input type="checkbox" checked={useGoogle && googleEnabled} disabled={!googleEnabled} onChange={(e) => setUseGoogle(e.target.checked)} />
+              LinkedIn, Indeed e Glassdoor {googleEnabled ? "(via Google Jobs)" : "(precisa da SERPAPI_KEY)"}
             </label>
           </div>
           <div className="run">

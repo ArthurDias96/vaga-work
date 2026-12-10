@@ -27,6 +27,7 @@ export async function searchRemotive(term: string): Promise<Job[]> {
   return (r.jobs ?? []).map((j) => ({
     key: `remotive:${j.id}`,
     source: "remotive" as const,
+    via: "Remotive",
     title: j.title.trim(),
     company: j.company_name,
     location: `Remoto · ${j.candidate_required_location || "Worldwide"}`,

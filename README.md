@@ -6,12 +6,15 @@ O app **não se candidata sozinho**. Ele junta as vagas num lugar só, ordena pe
 
 ## Fontes
 
-| Fonte | Como | Observação |
+| Fonte | Como | Precisa de chave? |
 |---|---|---|
-| **Gupy** | API pública do portal (`portal.api.gupy.io`) | Sem login. Principal fonte de vagas no Brasil. |
-| **Remotive** | API pública | Vagas remotas internacionais. Cache de 6 h, como os termos da Remotive pedem. |
-| **Greenhouse / Lever** | Quadros públicos por empresa | Configure as empresas em `src/lib/config.ts` (`COMPANY_BOARDS`). |
-| LinkedIn, Indeed, Programathor, GeekHunter | Links já filtrados | Sem API aberta: aplique por lá e registre no app. |
+| **Gupy** | API pública do portal (`portal.gupy.io/api/job-search/jobs`), com a página de busca como plano B | Não |
+| **Comunidades no GitHub** | Issues de `frontendbr/vagas` e `react-brasil/vagas` (últimos 45 dias) | Não (`GITHUB_TOKEN` opcional aumenta o limite) |
+| **LinkedIn, Indeed, Glassdoor, Catho** | Google Jobs via [SerpApi](https://serpapi.com) | Sim, `SERPAPI_KEY` |
+| **Remotive** | API pública, vagas remotas internacionais | Não |
+| **Greenhouse / Lever** | Quadros públicos por empresa, configurados em `src/lib/config.ts` | Não |
+
+LinkedIn e Indeed não têm API aberta. Raspar esses sites ou usar robô logado viola os termos deles e pode bloquear sua conta, então o app passa pelo Google Jobs, que lista as vagas publicadas lá e devolve o link original para você aplicar.
 
 ## Rodando
 
@@ -25,6 +28,8 @@ npm run dev                   # http://localhost:3000
 
 - `ANTHROPIC_API_KEY`: liga o botão **Analisar com IA** (nota, qual CV usar, palavras-chave e mensagem para o recrutador).
 - `ANTHROPIC_MODEL`: padrão `claude-sonnet-5-5`.
+- `SERPAPI_KEY`: liga LinkedIn, Indeed, Glassdoor e Catho. Cada termo buscado gasta 1 crédito; o resultado fica em cache por 12 horas.
+- `GITHUB_TOKEN`: opcional, aumenta o limite de 60 chamadas/hora da API do GitHub.
 - `APP_PASSWORD`: protege as rotas `/api` quando o app estiver publicado. Coloque o mesmo valor em **Configurações** dentro do app.
 
 ## Publicando na Vercel
@@ -49,7 +54,7 @@ src/
   lib/
     config.ts            termos de busca, empresas, pretensão e meta diária
     score.ts             regra da nota de aderência
-    sources/             gupy, remotive, greenhouse/lever
+    sources/             gupy, github, googleJobs (SerpApi), remotive, greenhouse/lever
 ```
 
 Para ajustar o que o radar procura ou como ele dá nota, edite `src/lib/config.ts` e `src/lib/score.ts`.

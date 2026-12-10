@@ -4,12 +4,6 @@ import type { AiPrep, ScoredJob } from "@/lib/types";
 
 export const maxDuration = 60;
 
-export async function GET(req: Request) {
-  const denied = checkAuth(req);
-  if (denied) return denied;
-  return NextResponse.json({ enabled: Boolean(process.env.ANTHROPIC_API_KEY) });
-}
-
 export async function POST(req: Request) {
   const denied = checkAuth(req);
   if (denied) return denied;
