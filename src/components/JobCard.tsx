@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { needsFollowUp } from "@/lib/market";
 import { safeHttps } from "@/lib/text";
 import type { AiPrep, ScoredJob, Status, TrackRecord } from "@/lib/types";
 
@@ -46,6 +47,7 @@ export function JobCard({ job, rec, aiEnabled, onStatus, onPrep, onCopy }: Props
           {job.workplace !== "—" && <span className="tag">{job.workplace}</span>}
           {job.tags.map((t) => <span key={t.label} className={`tag ${t.kind}`}>{t.label}</span>)}
           {rec?.appliedAt && <span className="tag st">Aplicada em {rec.appliedAt.split("-").reverse().join("/")}</span>}
+          {rec && needsFollowUp(rec) && <a className="tag warn" href="/painel#followup">Fazer follow-up</a>}
         </div>
       </div>
       <div className="act">

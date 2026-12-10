@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { aiEnabled } from "@/lib/anthropic";
 import { checkAuth } from "@/lib/auth";
 import { googleJobsEnabled } from "@/lib/sources/googleJobs";
 
@@ -6,5 +7,5 @@ import { googleJobsEnabled } from "@/lib/sources/googleJobs";
 export async function GET(req: Request) {
   const denied = checkAuth(req);
   if (denied) return denied;
-  return NextResponse.json({ ai: Boolean(process.env.ANTHROPIC_API_KEY), google: googleJobsEnabled() });
+  return NextResponse.json({ ai: aiEnabled(), google: googleJobsEnabled() });
 }

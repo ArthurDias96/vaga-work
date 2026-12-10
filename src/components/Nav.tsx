@@ -4,6 +4,10 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/", label: "Vagas" },
+  { href: "/painel", label: "Painel" },
+  { href: "/entrevista", label: "Entrevista" },
+  { href: "/carreira", label: "Carreira" },
+  { href: "/tech", label: "Tech" },
   { href: "/ingles", label: "Inglês" },
 ];
 

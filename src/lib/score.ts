@@ -50,6 +50,16 @@ export function scoreJob(job: Job): ScoredJob {
     if (max < floor) { s -= 12; tags.push({ label: "Abaixo da pretensão", kind: "warn" }); }
   }
 
+  // Sinais de alerta (ver aba Carreira).
+  if (/taxa de inscri|pagar (uma )?taxa|investimento inicial|compra (do|de) kit|curso obrigatorio pago/.test(desc)) {
+    s -= 40;
+    tags.push({ label: "Possível golpe: pede pagamento", kind: "warn" });
+  }
+  const pj = /\bpj\b|pessoa juridica/.test(`${title} ${normalize(job.contract)} ${desc}`);
+  if (pj && /horario (fixo|comercial)|exclusividade|cumprir expediente|bater ponto/.test(desc)) {
+    tags.push({ label: "PJ com cara de CLT", kind: "warn" });
+  }
+
   if (job.international) tags.push({ label: "Internacional (inglês)", kind: "warn" });
   if (/ingles fluente|ingles avancado|fluent english|advanced english/.test(desc)) {
     s -= 10;

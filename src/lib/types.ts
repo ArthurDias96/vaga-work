@@ -50,4 +50,6 @@ export interface TrackRecord {
   updatedAt: number;
   notes?: string;
   ai?: AiPrep;
+  /** Data local (AAAA-MM-DD) do último follow-up enviado. */
+  followUpAt?: string;
 }

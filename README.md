@@ -12,6 +12,19 @@ O botão **Modo aplicar** abre uma fila com uma vaga por vez: primeiro as salvas
 2. Preencha com o **kit** (toque para copiar) e a **mensagem da IA**, que fica pronta sozinha. Com a IA ligada, a próxima vaga já é preparada enquanto você aplica a atual.
 3. **Apliquei** (`A`), **Salvar** (`S`), **Pular** (`P`) ou **Descartar** (`D`) passa para a próxima. `Esc` sai.
 
+## Abas
+
+| Aba | O que faz |
+|---|---|
+| **Vagas** | Busca, nota de aderência, controle de candidaturas e Modo aplicar. Marca vagas que pedem pagamento ("possível golpe") e PJ com cara de CLT. |
+| **Painel** | Tecnologias mais pedidas nas vagas coletadas (e o que falta no seu perfil), faixas salariais por nível, empresas que mais contratam, funil de candidaturas e lista de **follow-up** (aplicadas há 7+ dias sem resposta, com mensagem pronta em PT/EN). |
+| **Entrevista** | Simulador com IA (RH, técnica ou tech lead; em português ou em inglês com correções), baseado numa vaga sua, com nota e feedback no fim. Microfone e leitura em voz alta pelo navegador. Cartões de revisão com 32 perguntas comuns. |
+| **Carreira** | Comparador de até 3 propostas (CLT, PJ e estágio) pelo total anual, com tabelas de 2026: INSS, IR com o redutor da Lei 15.270/2025 e Simples Nacional (Anexo III com Fator R, ou V). Guia de contratos, sinais de alerta e dicas de negociação. |
+| **Tech** | Trilha para sênior com material gratuito e a demanda de cada tema nas suas vagas. Notícias dos blogs oficiais (React, Next.js, web.dev, Chrome, MDN, Smashing) com resumo opcional pela IA. |
+| **Inglês** | Plano A2 → B2 com cursos gratuitos, registro diário de estudo e frases de entrevista. |
+
+Os cálculos da aba Carreira são estimativas (13º, férias e PLR aproximados). Confirme valores com um contador antes de decidir. As tabelas ficam em `src/lib/tax.ts`; atualize-as quando o governo publicar as de 2027.
+
 ## Aba Inglês
 
 Em `/ingles`: plano em três fases (A2 → B1 → B2) só com cursos gratuitos, status de cada curso, registro de minutos estudados por dia com sequência de dias, e frases de entrevista para ouvir e repetir. Para mudar a lista de cursos, edite `src/lib/english.ts`.
@@ -60,12 +73,17 @@ Candidaturas, perfil e kit ficam no **localStorage do navegador**. Nada pessoal 
 src/
   app/
     api/jobs/route.ts    busca nas fontes, remove duplicadas e dá nota
-    api/prep/route.ts    análise com IA (opcional)
+    api/prep/route.ts    análise da vaga com IA (opcional)
+    api/interview/       simulador de entrevista
+    api/news/            feeds RSS e resumo com IA
     page.tsx, layout.tsx, globals.css
   components/            Radar, JobCard, Kit, Settings, Meter
   lib/
     config.ts            termos de busca, empresas, pretensão e meta diária
-    score.ts             regra da nota de aderência
+    score.ts             regra da nota de aderência e alertas
+    tax.ts               INSS, IR, Simples Nacional, comparador
+    market.ts            estatísticas do painel e follow-up
+    questions.ts, tech.ts, english.ts, careerGuide.ts   conteúdo das abas
     sources/             gupy, github, googleJobs (SerpApi), remotive, greenhouse/lever
 ```
 
