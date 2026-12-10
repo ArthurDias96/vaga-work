@@ -4,6 +4,14 @@ Painel pessoal para encontrar vagas de **front-end com foco em e-commerce** (VTE
 
 O app **não se candidata sozinho**. Ele junta as vagas num lugar só, ordena pelas que mais combinam e deixa tudo pronto (link, respostas, mensagem) para você aplicar em 2 a 3 minutos por vaga. Bots de candidatura violam os termos do LinkedIn e da Gupy e podem bloquear sua conta.
 
+## Modo aplicar
+
+O botão **Modo aplicar** abre uma fila com uma vaga por vez: primeiro as salvas, depois as novas, sempre da maior nota para a menor, respeitando os filtros da lista.
+
+1. **Abrir a vaga** (`O`): abre o anúncio original em outra aba.
+2. Preencha com o **kit** (toque para copiar) e a **mensagem da IA**, que fica pronta sozinha. Com a IA ligada, a próxima vaga já é preparada enquanto você aplica a atual.
+3. **Apliquei** (`A`), **Salvar** (`S`), **Pular** (`P`) ou **Descartar** (`D`) passa para a próxima. `Esc` sai.
+
 ## Fontes
 
 | Fonte | Como | Precisa de chave? |

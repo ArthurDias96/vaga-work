@@ -6,6 +6,7 @@ import { scoreJob } from "@/lib/score";
 import { localDate, normalize, safeHttps } from "@/lib/text";
 import type { AiPrep, Level, ScoredJob, Status, TrackRecord } from "@/lib/types";
 import { usePersistent } from "@/lib/usePersistent";
+import { ApplyMode } from "./ApplyMode";
 import { JobCard } from "./JobCard";
 import { Kit } from "./Kit";
 import { Meter } from "./Meter";
@@ -41,6 +42,8 @@ export function Radar() {
   const [aiEnabled, setAiEnabled] = useState(false);
   const [googleEnabled, setGoogleEnabled] = useState(false);
   const [settings, setSettings] = useState(false);
+  const [applying, setApplying] = useState(false);
+  const [autoAi, setAutoAi] = usePersistent<boolean>("vw.autoAi", true);
   const [toast, setToast] = useState<{ msg: string; undo: boolean } | null>(null);
   const [undo, setUndo] = useState<Undo>(null);
 
@@ -166,6 +169,16 @@ export function Radar() {
     return out;
   }, [all, tab, level, workplace, minScore, q, sort, statusOf]);
 
+  // Fila do Modo aplicar: salvas primeiro, depois novas; respeita os filtros, maior nota primeiro.
+  const queue = useMemo(() => {
+    const nq = normalize(q);
+    const ok = (j: ScoredJob) =>
+      (!level || j.level === level) && (!workplace || j.workplace === workplace) && j.score >= minScore &&
+      (!nq || normalize(`${j.title} ${j.company} ${j.location}`).includes(nq));
+    const by = (s: Status) => all.filter((j) => statusOf(j.key) === s && ok(j)).sort((a, b) => b.score - a.score);
+    return [...by("salva"), ...by("nova")];
+  }, [all, statusOf, q, level, workplace, minScore]);
+
   const recs = Object.values(track);
   const today = localDate();
   const appliedToday = recs.filter((r) => r.appliedAt === today && (r.status === "aplicada" || r.status === "entrevista")).length;
@@ -214,6 +227,9 @@ export function Radar() {
           <div className="run">
             <button className="pri" onClick={search} disabled={loading}>{loading ? "Buscando…" : "Buscar vagas"}</button>
             <span className="small mut">{lastRun ? `Última busca: ${new Date(lastRun).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}` : "Nenhuma busca feita ainda."}</span>
+            <button className="go" onClick={() => setApplying(true)} disabled={!queue.length}>
+              Modo aplicar ({queue.length})
+            </button>
             <button className="ghost" onClick={() => setSettings(true)}>Configurações</button>
           </div>
           {errors.length > 0 && (
@@ -275,6 +291,14 @@ export function Radar() {
         profile={profile} setProfile={setProfile} kit={kit} setKit={setKit}
         appKey={appKey} setAppKey={setAppKey} track={track} setTrack={setTrack} notify={notify}
       />
+
+      {applying && (
+        <ApplyMode
+          queue={queue} track={track} kit={kit} aiEnabled={aiEnabled} appliedToday={appliedToday}
+          autoAi={autoAi} setAutoAi={setAutoAi}
+          onStatus={setStatus} onPrep={prep} onCopy={copy} onClose={() => setApplying(false)}
+        />
+      )}
 
       {toast && (
         <div className="toast" role="status">
