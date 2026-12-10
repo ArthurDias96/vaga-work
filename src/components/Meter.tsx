@@ -18,7 +18,10 @@ export function Meter({ today, total, interviews }: { today: number; total: numb
           ))}
         </div>
         <div className="fill" style={{ width: `${pct}%` }} />
-        <div className="ptr" style={{ left: `${pct}%` }}><b>{today} de {DAILY_GOAL} hoje</b><s /></div>
+        <div className="ptr" style={{ left: `${pct}%` }}>
+          <b style={{ transform: `translateX(-${pct}%)` }}>{today} de {DAILY_GOAL} hoje</b>
+          <s />
+        </div>
       </div>
     </>
   );

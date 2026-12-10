@@ -44,15 +44,15 @@ button:disabled { opacity: .55; cursor: default; }
 .read div { display: grid; }
 .read b { font-size: 32px; font-weight: 700; line-height: 1; }
 .read span { font-size: 13px; color: var(--mut); }
-.scale { position: relative; height: 104px; margin-top: 8px; }
+.scale { position: relative; height: 104px; margin: 8px 12px 0; }
 .ruler { position: absolute; left: 0; right: 0; top: 42px; height: 40px; border-top: 2px solid var(--ink); }
 .tick { position: absolute; top: 0; width: 2px; height: 18px; background: var(--ink); transform: translateX(-1px); }
 .tick.min { height: 9px; width: 1px; background: var(--mut); }
 .tick i { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 13px; color: var(--mut); }
 .fill { position: absolute; left: 0; top: 38px; height: 6px; background: var(--acc); transition: width .5s; }
-.ptr { position: absolute; top: 0; transform: translateX(-50%); transition: left .5s; display: grid; justify-items: center; }
-.ptr b { background: var(--acc); color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
-.ptr s { width: 2px; height: 16px; background: var(--acc); text-decoration: none; }
+.ptr { position: absolute; top: 0; width: 0; transition: left .5s; }
+.ptr b { position: absolute; top: 0; left: 0; background: var(--acc); color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 4px; white-space: nowrap; transition: transform .5s; }
+.ptr s { position: absolute; top: 24px; left: -1px; width: 2px; height: 16px; background: var(--acc); text-decoration: none; }
 
 /* Controles */
 .ctl-band { padding-bottom: 12px; }
