@@ -12,6 +12,10 @@ O botão **Modo aplicar** abre uma fila com uma vaga por vez: primeiro as salvas
 2. Preencha com o **kit** (toque para copiar) e a **mensagem da IA**, que fica pronta sozinha. Com a IA ligada, a próxima vaga já é preparada enquanto você aplica a atual.
 3. **Apliquei** (`A`), **Salvar** (`S`), **Pular** (`P`) ou **Descartar** (`D`) passa para a próxima. `Esc` sai.
 
+## Aba Inglês
+
+Em `/ingles`: plano em três fases (A2 → B1 → B2) só com cursos gratuitos, status de cada curso, registro de minutos estudados por dia com sequência de dias, e frases de entrevista para ouvir e repetir. Para mudar a lista de cursos, edite `src/lib/english.ts`.
+
 ## Fontes
 
 | Fonte | Como | Precisa de chave? |
